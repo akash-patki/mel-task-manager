@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasks — MEL Task Manager</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<nav class="topnav"></nav>
+
+<main class="page">
+  <div class="page-head">
+    <div class="title-block">
+      <div class="eyebrow">Workboard</div>
+      <h1>Tasks</h1>
+      <p>Every task you can see — your own work and that of anyone reporting to you. Filter, click into a row to view detail, or create new tasks for your team.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-new" style="display:none;">+ New Task</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <h3>Filters</h3>
+    <div class="filter-grid">
+      <div><label>Section</label><select id="f-section"><option value="">All</option></select></div>
+      <div><label>Component</label><select id="f-component"><option value="">All</option></select></div>
+      <div><label>Owner</label><select id="f-owner"><option value="">All</option></select></div>
+      <div><label>Status</label><select id="f-status">
+        <option value="">All</option>
+        <option>Not Started</option><option>In Progress</option>
+        <option>Completed</option><option>Delayed</option><option>On Hold</option>
+      </select></div>
+      <div><label>Priority</label><select id="f-priority">
+        <option value="">All</option><option>Low</option><option>Medium</option><option>High</option>
+      </select></div>
+      <div><label>Assigned from</label><input type="date" id="f-start"></div>
+      <div><label>Assigned to</label><input type="date" id="f-end"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-apply">Apply</button>
+      <button class="btn secondary" id="btn-clear">Clear</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="table-wrap" style="border: none; border-radius: 0;">
+      <table id="tasks-table">
+        <thead><tr>
+          <th>Title</th>
+          <th>Section / Component</th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Assigned</th>
+          <th>Due</th>
+          <th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Task modal -->
+<div class="modal-backdrop" id="modal-task">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="task-modal-title">New Task</h2>
+      <button class="close" onclick="closeModal('modal-task')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row full"><div><label>Title</label><input id="t-title"></div></div>
+      <div class="form-row full"><div><label>Description</label><textarea id="t-desc"></textarea></div></div>
+      <div class="form-row">
+        <div><label>Section</label><select id="t-section"></select></div>
+        <div><label>Component</label><select id="t-component"></select></div>
+      </div>
+      <div class="form-row">
+        <div><label>Task owner</label><select id="t-owner"></select></div>
+        <div><label>Priority</label><select id="t-priority">
+          <option>Low</option><option selected>Medium</option><option>High</option>
+        </select></div>
+      </div>
+      <div class="form-row">
+        <div><label>Assigned date</label><input type="date" id="t-assigned"></div>
+        <div><label>Expected completion</label><input type="date" id="t-due"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Status</label><select id="t-status">
+          <option>Not Started</option><option>In Progress</option>
+          <option>Completed</option><option>Delayed</option><option>On Hold</option>
+        </select></div>
+        <div></div>
+      </div>
+      <div class="form-row full"><div><label>Remarks</label><textarea id="t-remarks"></textarea></div></div>
+      <input type="hidden" id="t-id">
+      <input type="hidden" id="t-mode">
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger" id="btn-task-delete" style="margin-right: auto; display: none;">Delete</button>
+      <button class="btn secondary" onclick="closeModal('modal-task')">Cancel</button>
+      <button class="btn" id="btn-task-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/tasks.js"></script>
+</body>
+</html>

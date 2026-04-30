@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sections — MEL Task Manager</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<nav class="topnav"></nav>
+
+<main class="page">
+  <div class="page-head">
+    <div class="title-block">
+      <div class="eyebrow">Taxonomy</div>
+      <h1>Sections &amp; Components</h1>
+      <p>The MEL unit's structural backbone. Each task lives inside a component, which lives inside a section. Add sections as the unit grows; add components under any section.</p>
+    </div>
+    <div class="actions" id="actions"></div>
+  </div>
+
+  <div id="sections-list"></div>
+</main>
+
+<!-- Add Section Modal -->
+<div class="modal-backdrop" id="modal-section">
+  <div class="modal">
+    <div class="modal-head"><h2>New Section</h2><button class="close" onclick="closeModal('modal-section')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row full"><div><label>Section name</label><input id="s-name" placeholder="e.g. Capacity Building"></div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn secondary" onclick="closeModal('modal-section')">Cancel</button>
+      <button class="btn" id="btn-section-save">Create section</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Component Modal -->
+<div class="modal-backdrop" id="modal-component">
+  <div class="modal">
+    <div class="modal-head"><h2 id="comp-modal-title">New Component</h2><button class="close" onclick="closeModal('modal-component')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row full"><div><label>Component name</label><input id="c-name" placeholder="e.g. Database Maintenance"></div></div>
+      <input type="hidden" id="c-section-id">
+    </div>
+    <div class="modal-foot">
+      <button class="btn secondary" onclick="closeModal('modal-component')">Cancel</button>
+      <button class="btn" id="btn-comp-save">Create component</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/sections.js"></script>
+</body>
+</html>

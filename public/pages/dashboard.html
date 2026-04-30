@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — MEL Task Manager</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<nav class="topnav"></nav>
+
+<main class="page">
+  <div class="page-head">
+    <div class="title-block">
+      <div class="eyebrow">Overview</div>
+      <h1>Dashboard</h1>
+      <p>An at-a-glance view of work across the unit. Filters scope every panel below — counts, charts, and the task list update together.</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <h3>Filters</h3>
+    <div class="filter-grid">
+      <div><label>Section</label><select id="f-section"><option value="">All</option></select></div>
+      <div><label>Component</label><select id="f-component"><option value="">All</option></select></div>
+      <div><label>Owner</label><select id="f-owner"><option value="">All</option></select></div>
+      <div><label>Status</label><select id="f-status">
+        <option value="">All</option>
+        <option>Not Started</option><option>In Progress</option>
+        <option>Completed</option><option>Delayed</option><option>On Hold</option>
+      </select></div>
+      <div><label>Priority</label><select id="f-priority">
+        <option value="">All</option><option>Low</option><option>Medium</option><option>High</option>
+      </select></div>
+      <div><label>Level</label><select id="f-level">
+        <option value="">All</option>
+        <option value="1">Level 1</option><option value="2">Level 2</option>
+        <option value="3">Level 3</option><option value="4">Level 4</option>
+      </select></div>
+      <div><label>Supervisor</label><select id="f-supervisor"><option value="">All</option></select></div>
+      <div><label>Assigned from</label><input type="date" id="f-start"></div>
+      <div><label>Assigned to</label><input type="date" id="f-end"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-apply">Apply filters</button>
+      <button class="btn secondary" id="btn-clear">Clear</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <!-- Charts -->
+  <div class="dash-grid">
+    <div class="card">
+      <h3>Tasks by Status</h3>
+      <div id="chart-status" class="bar-chart"></div>
+    </div>
+    <div class="card">
+      <h3>Tasks by Section</h3>
+      <div id="chart-section" class="bar-chart"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h3>Tasks by Owner</h3>
+    <div id="chart-owner" class="bar-chart"></div>
+  </div>
+
+  <!-- Filtered list -->
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div style="padding: 22px 22px 0;"><h3>Filtered Tasks</h3></div>
+    <div class="table-wrap" style="border: none; border-radius: 0;">
+      <table id="dash-table">
+        <thead><tr>
+          <th>Title</th><th>Section / Component</th><th>Owner</th>
+          <th>Status</th><th>Priority</th><th>Due</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

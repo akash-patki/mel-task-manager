@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team — MEL Task Manager</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<nav class="topnav"></nav>
+
+<main class="page">
+  <div class="page-head">
+    <div class="title-block">
+      <div class="eyebrow">People</div>
+      <h1 id="page-title">Team Members</h1>
+      <p id="page-blurb">Manage logins, designations, levels, and reporting lines for the MEL unit. Only the Sr Manager can create or modify accounts.</p>
+    </div>
+    <div class="actions" id="actions"></div>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="table-wrap" style="border: none; border-radius: 0;">
+      <table id="users-table">
+        <thead><tr>
+          <th>Name</th><th>Designation</th><th>Level</th>
+          <th>Supervisor</th><th>Login ID</th><th>Status</th>
+          <th>Last login</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Member Modal -->
+<div class="modal-backdrop" id="modal-user">
+  <div class="modal">
+    <div class="modal-head"><h2 id="user-modal-title">New Team Member</h2><button class="close" onclick="closeModal('modal-user')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div><label>Name</label><input id="u-name"></div>
+        <div><label>Designation</label><input id="u-desg" placeholder="e.g. Assistant Manager"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Level</label><select id="u-level">
+          <option value="1">Level 1 — Sr Manager</option>
+          <option value="2">Level 2 — Deputy Manager</option>
+          <option value="3" selected>Level 3 — Asst Manager</option>
+          <option value="4">Level 4 — Officer</option>
+        </select></div>
+        <div><label>Supervisor</label><select id="u-supervisor"><option value="">— None —</option></select></div>
+      </div>
+      <div class="form-row">
+        <div><label>Email</label><input id="u-email" type="email"></div>
+        <div><label>Login ID</label><input id="u-login"></div>
+      </div>
+      <div class="form-row" id="pwd-row">
+        <div><label>Password (min 8 chars)</label><input id="u-pwd" type="text"></div>
+        <div><label>Admin privileges</label><select id="u-admin"><option value="0">No</option><option value="1">Yes</option></select></div>
+      </div>
+      <div class="form-row" id="status-row" style="display: none;">
+        <div><label>Status</label><select id="u-active"><option value="1">Active</option><option value="0">Inactive</option></select></div>
+        <div></div>
+      </div>
+      <input type="hidden" id="u-id">
+      <input type="hidden" id="u-mode">
+    </div>
+    <div class="modal-foot">
+      <button class="btn secondary" id="btn-reset-pwd" style="margin-right: auto; display: none;">Reset Password</button>
+      <button class="btn secondary" onclick="closeModal('modal-user')">Cancel</button>
+      <button class="btn" id="btn-user-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/members.js"></script>
+</body>
+</html>

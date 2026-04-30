@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — MEL Task Manager</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="login-shell">
+  <aside class="login-art">
+    <div>
+      <div class="brand-big">MEL <em>·</em> Tasks</div>
+      <p class="tagline">A quiet workbench for the Monitoring, Evaluation &amp; Learning unit — sections, components, and the people responsible for each piece of work.</p>
+      <div class="features">
+        <div><span class="bullet">§</span><span><strong>Five sections, infinite components.</strong> MIS &amp; Tech, Research &amp; Evaluation, Quality Monitoring, Program Monitoring, Sharing &amp; Dissemination — extend as the unit grows.</span></div>
+        <div><span class="bullet">§</span><span><strong>Hierarchy-aware visibility.</strong> Sr Manager sees everything. Each supervisor sees their reports. Officers see their own work.</span></div>
+        <div><span class="bullet">§</span><span><strong>Status that travels with the task.</strong> Not Started · In Progress · Completed · Delayed · On Hold — with priorities, dates, and remarks.</span></div>
+      </div>
+    </div>
+    <div class="footer">MEL Unit · Internal Tool</div>
+  </aside>
+
+  <main class="login-form-wrap">
+    <form class="login-form" id="login-form" autocomplete="on">
+      <h1>Welcome back.</h1>
+      <p class="lede">Sign in with the Login ID issued by your administrator.</p>
+
+      <label for="login_id">Login ID</label>
+      <input id="login_id" name="login_id" autocomplete="username" required autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button class="btn" type="submit">Sign in</button>
+
+      <div class="err" id="err"></div>
+
+      <p class="hint">First-time setup: log in as <strong>akash</strong> with the default password and change it immediately. The Sr Manager account can then create logins for the rest of the team.</p>
+    </form>
+  </main>
+</div>
+
+<script>
+const form = document.getElementById('login-form');
+const err  = document.getElementById('err');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.classList.remove('show');
+  const login_id = document.getElementById('login_id').value.trim();
+  const password = document.getElementById('password').value;
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'same-origin',
+      body: JSON.stringify({ login_id, password }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      err.textContent = data.error || 'Sign-in failed.';
+      err.classList.add('show');
+      return;
+    }
+    window.location.href = '/pages/dashboard.html';
+  } catch (e) {
+    err.textContent = 'Network error. Please try again.';
+    err.classList.add('show');
+  }
+});
+</script>
+</body>
+</html>
